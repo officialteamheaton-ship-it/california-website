@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California State Website</title>
+
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #2c6bed;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    float: left;
+    margin-right: 20px;
+}
+
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+#absoluteBox {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: yellow;
+    padding: 10px;
+}
+
+#relativeBox {
+    position: relative;
+    left: 15px;
+    top: 10px;
+    background-color: lightblue;
+    padding: 10px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 10px;
+}
+
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+</style>
+
+<script>
+function showPage(page) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+}
+
+function checkEmail(e) {
+    let email = document.getElementById("email").value;
+    let confirm = document.getElementById("confirmEmail").value;
+    if (email !== confirm) {
+        alert("Email addresses do not match!");
+        e.preventDefault();
+    }
+}
+
+window.onload = () => showPage("home");
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>California</h1>
+<nav>
+<ul>
+<li><a href="#" onclick="showPage('home')">Home</a></li>
+<li><a href="#" onclick="showPage('capital')">Sacramento</a></li>
+<li><a href="#" onclick="showPage('la')">Los Angeles</a></li>
+<li><a href="#" onclick="showPage('sd')">San Diego</a></li>
+<li><a href="#" onclick="showPage('form')">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+
+<section id="home">
+<h2>Welcome to California</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/01/California_in_United_States.svg" alt="California state map">
+<p class="clearfix">
+California is a U.S. state located on the West Coast, known for its diverse geography, economy, and population.
+Visit the official state site
+<a href="https://www.ca.gov" target="_blank">here</a>.
+</p>
+
+<ol>
+<li>Most populous U.S. state</li>
+<li>Home of Hollywood</li>
+<li>Largest state economy</li>
+</ol>
+
+<ul>
+<li>Beaches</li>
+<li>Mountains</li>
+<li>Deserts</li>
+</ul>
+</section>
+
+<section id="capital">
+<h2>Sacramento (Capital City)</h2>
+<div id="absoluteBox">Absolute Position</div>
+<div id="relativeBox">Relative Position</div>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/California_State_Capitol_Sacramento.jpg" alt="California State Capitol Sacramento">
+
+<table>
+<tr>
+<th>Population</th>
+<th>Incorporated</th>
+<th>Region</th>
+<th>Classification</th>
+<th>Income Level</th>
+</tr>
+<tr>
+<td>513,624</td>
+<td>1850</td>
+<td>Central Valley</td>
+<td>Urban</td>
+<td>Near State Average</td>
+</tr>
+</table>
+</section>
+
+<section id="la">
+<h2>Los Angeles</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Hollywood_Sign_%28Zuschnitt%29.jpg" alt="Hollywood Sign Los Angeles">
+
+<table>
+<tr>
+<th>Population</th>
+<th>Incorporated</th>
+<th>Region</th>
+<th>Classification</th>
+<th>Income Level</th>
+</tr>
+<tr>
+<td>3,898,747</td>
+<td>1781</td>
+<td>Southern California</td>
+<td>Urban</td>
+<td>Above State Average</td>
+</tr>
+</table>
+</section>
+
+<section id="sd">
+<h2>San Diego</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Downtown_San_Diego_Skyline.jpg" alt="San Diego skyline">
+
+<table>
+<tr>
+<th>Population</th>
+<th>Incorporated</th>
+<th>Region</th>
+<th>Classification</th>
+<th>Income Level</th>
+</tr>
+<tr>
+<td>1,423,851</
